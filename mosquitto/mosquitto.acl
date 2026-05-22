@@ -1,0 +1,36 @@
+# Mosquitto ACL — topic-level access control
+#
+# Format:
+#   user <username>
+#   topic read|write|readwrite <topic>
+#
+# The backend server has full access.
+# Each ESP32 node can only publish to its own device topics
+# and subscribe to its own command topic.
+# It cannot read other devices' data or publish to /command topics.
+
+# ── Backend server ──────────────────────────────────────────
+user backend
+topic readwrite iot/#
+
+# ── Sensor Node 1 (ESP32 #1) ────────────────────────────────
+user esp32-sensor-01
+topic write iot/esp32-sensor-01/sensor
+topic write iot/esp32-sensor-01/register
+topic write iot/esp32-sensor-01/status
+topic read  iot/esp32-sensor-01/command   # receives quarantine/resume
+
+# ── Monitor Node (ESP32 #2) ─────────────────────────────────
+user esp32-monitor-01
+topic write iot/esp32-monitor-01/network
+topic write iot/esp32-monitor-01/register
+topic write iot/esp32-monitor-01/status
+topic read  iot/esp32-monitor-01/command
+
+# ── Camera Node ─────────────────────────────────────────────
+user esp32-cam-01
+topic write iot/esp32-cam-01/register
+topic write iot/esp32-cam-01/status
+topic read  iot/esp32-cam-01/command
+
+# Any client not listed above is denied by default.
