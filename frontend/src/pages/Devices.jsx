@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
-import { getDevices, updateDevice, deleteDevice, quarantineDevice, releaseDevice } from "../api";
+import { getDevices, updateDevice, deleteDevice, quarantineDevice, releaseDevice, simulateDevices, simulateReset } from "../api";
 import { useWS } from "../hooks/useWS";
+import SimulateBar from "../components/SimulateBar";
 import { Cpu, Camera, HelpCircle, ShieldCheck, ShieldOff, Trash2, Lock, LockOpen } from "lucide-react";
 
 const fmt = (ts) => new Date(ts).toLocaleString();
@@ -56,7 +57,13 @@ export default function Devices() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-white">Device Registry</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-white">Device Registry</h1>
+        <SimulateBar actions={[
+          { label: "Add Mock Devices", fn: simulateDevices, refresh: load },
+          { label: "Clear All", fn: simulateReset, refresh: load, danger: true },
+        ]} />
+      </div>
 
       {devices.length === 0 ? (
         <div className="bg-panel border border-border rounded-xl p-12 text-center">

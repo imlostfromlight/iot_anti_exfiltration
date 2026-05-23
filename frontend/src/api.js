@@ -21,3 +21,7 @@ export const getNetworkStats = () => api.get("/network/stats");
 
 export const simulateNormal = () => api.post("/simulate/normal");
 export const simulateAttack = () => api.post("/simulate/attack");
+export const simulateDevices = () => api.post("/simulate/devices");
+export const simulateNetwork = () => api.post("/simulate/network");
+export const simulateAlerts = () => api.post("/simulate/alerts");
+export const simulateReset = () => api.post("/simulate/reset");

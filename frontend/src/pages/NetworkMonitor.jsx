@@ -2,9 +2,10 @@ import { useEffect, useState, useCallback } from "react";
 import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, ReferenceLine,
 } from "recharts";
-import { getNetworkEvents, getNetworkStats } from "../api";
+import { getNetworkEvents, getNetworkStats, simulateNormal, simulateAttack, simulateNetwork } from "../api";
 import { useWS } from "../hooks/useWS";
 import StatCard from "../components/StatCard";
+import SimulateBar from "../components/SimulateBar";
 import { Activity, AlertTriangle, Gauge } from "lucide-react";
 
 const fmt = (ts) => new Date(ts).toLocaleTimeString();
@@ -41,7 +42,14 @@ export default function NetworkMonitor() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-white">Network Monitor</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-white">Network Monitor</h1>
+        <SimulateBar actions={[
+          { label: "Normal Traffic", fn: simulateNormal, refresh: load },
+          { label: "Traffic History", fn: simulateNetwork, refresh: load },
+          { label: "Simulate Attack", fn: simulateAttack, refresh: load, danger: true },
+        ]} />
+      </div>
 
       <div className="grid grid-cols-3 gap-4">
         <StatCard label="Total Events" value={stats.total_events} icon={Activity} />

@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
-import { getAlerts, resolveAlert } from "../api";
+import { getAlerts, resolveAlert, simulateAlerts, simulateAttack } from "../api";
 import { useWS } from "../hooks/useWS";
+import SimulateBar from "../components/SimulateBar";
 import { CheckCircle, AlertTriangle, AlertOctagon, Info } from "lucide-react";
 
 const fmt = (ts) => new Date(ts).toLocaleString();
@@ -38,14 +39,20 @@ export default function AlertLog() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-white">Alert Log</h1>
-        <label className="flex items-center gap-2 text-sm text-slate-400 cursor-pointer">
-          <input
-            type="checkbox"
-            checked={showResolved}
-            onChange={(e) => setShowResolved(e.target.checked)}
-          />
-          Show resolved
-        </label>
+        <div className="flex items-center gap-4">
+          <SimulateBar actions={[
+            { label: "Add Sample Alerts", fn: simulateAlerts, refresh: load },
+            { label: "Trigger Attack Alert", fn: simulateAttack, refresh: load, danger: true },
+          ]} />
+          <label className="flex items-center gap-2 text-sm text-slate-400 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={showResolved}
+              onChange={(e) => setShowResolved(e.target.checked)}
+            />
+            Show resolved
+          </label>
+        </div>
       </div>
 
       {alerts.length === 0 ? (

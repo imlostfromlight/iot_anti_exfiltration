@@ -4,7 +4,8 @@ import {
 } from "recharts";
 import { Thermometer, Droplets, AlertTriangle, Wifi } from "lucide-react";
 import StatCard from "../components/StatCard";
-import { getSensorLatest, getSensorHistory, simulateNormal, simulateAttack, getUnresolvedCount, getNetworkStats } from "../api";
+import SimulateBar from "../components/SimulateBar";
+import { getSensorLatest, getSensorHistory, simulateNormal, simulateAttack, simulateReset, getUnresolvedCount, getNetworkStats } from "../api";
 import { useWS } from "../hooks/useWS";
 
 const fmt = (ts) => new Date(ts).toLocaleTimeString();
@@ -57,20 +58,11 @@ export default function Dashboard() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-white">Dashboard</h1>
-        <div className="flex gap-2">
-          <button
-            onClick={() => simulateNormal().then(load)}
-            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm rounded-lg transition-colors"
-          >
-            Simulate Normal
-          </button>
-          <button
-            onClick={() => simulateAttack().then(load)}
-            className="px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-sm rounded-lg transition-colors"
-          >
-            Simulate Attack
-          </button>
-        </div>
+        <SimulateBar actions={[
+          { label: "Normal Reading", fn: simulateNormal, refresh: load },
+          { label: "Simulate Attack", fn: simulateAttack, refresh: load, danger: true },
+          { label: "Reset All", fn: simulateReset, refresh: load, danger: true },
+        ]} />
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
